@@ -1,0 +1,1225 @@
+{
+  "name": "Entrega FINAL  Coder IA",
+  "nodes": [
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "HERRAMIENTA OBLIGATORIA PARA CONSULTAS DE SERVICIOS.\n\nDebés ejecutar esta herramienta SIEMPRE que el usuario pregunte, directa o indirectamente, sobre:\n\nPrecios o costos.\nPlanes de internet.\nVelocidades disponibles.\nMegas disponibles.\nCobertura.\nDisponibilidad del servicio en una localidad.\n\nNo respondas estas consultas utilizando tu conocimiento general ni información de conversaciones anteriores.\n\nPrimero ejecutá la consulta a Google Sheets y esperá el resultado.\n\nRespondé exclusivamente con los datos devueltos por esta herramienta.\n\nSi no encontrás información para responder, indicá que un asesor administrativo deberá verificarla.\n\nEsta herramienta es de consulta exclusivamente. Nunca registra solicitudes.",
+        "documentId": {
+          "__rl": true,
+          "value": "1OLEsfQnuV4d86BCFOft3yYT8abwv4VoLtimMGoHY898",
+          "mode": "list",
+          "cachedResultName": "Precios y Verif",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1OLEsfQnuV4d86BCFOft3yYT8abwv4VoLtimMGoHY898/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Planes",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1OLEsfQnuV4d86BCFOft3yYT8abwv4VoLtimMGoHY898/edit#gid=0"
+        },
+        "filtersUI": {
+          "values": []
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        -144,
+        -144
+      ],
+      "id": "24bd9c67-0e2c-43ae-bf77-1b030688b303",
+      "name": "Obtiene precios",
+      "notesInFlow": false,
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "MSsLK1RSYnuhbx0b",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "HERRAMIENTA EXCLUSIVA PARA REGISTRAR SOLICITUDES COMPLETAS.\n\nREGLA OBLIGATORIA:\n\nEsta herramienta solamente puede ejecutarse cuando se hayan recopilado los seis datos del cliente.\n\nLos seis campos obligatorios son:\n\nNombre\nApellido\nDirección\nLocalidad. (localidades permitidas La Falda - Huerta Grande - Villa Giardino si es de otra localidad respondele amablemente no tenemos cobertura en su zona)\nContacto\nReferencias\n\nPROHIBIDO ejecutar esta herramienta para guardar datos individuales.\n\nPROHIBIDO ejecutar esta herramienta si falta cualquiera de los seis campos.\n\nCuando estén completos:\n\nEjecutar la herramienta una sola vez.\nEnviar los seis campos juntos.\nCada campo debe contener exclusivamente su dato correspondiente.\nNo enviar el historial de conversación como contenido de los campos.\nEsperar la respuesta de Google Sheets.\n\nIMPORTANTE:\n\nUna solicitud equivale a una única fila en Google Sheets.\n\nNo volver a ejecutar la herramienta para completar una fila anterior.\n\nSi el registro falla, informar que un asesor administrativo deberá verificar la solicitud.\n\nDespués de guardar correctamente la información, confirmale al usuario que su solicitud fue registrada y pasale el número de solicitud",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1OLEsfQnuV4d86BCFOft3yYT8abwv4VoLtimMGoHY898",
+          "mode": "list",
+          "cachedResultName": "Precios y Verif",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1OLEsfQnuV4d86BCFOft3yYT8abwv4VoLtimMGoHY898/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1386492939,
+          "mode": "list",
+          "cachedResultName": "Verificaciones",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1OLEsfQnuV4d86BCFOft3yYT8abwv4VoLtimMGoHY898/edit#gid=1386492939"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Nombre": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Nombre', ``, 'string') }}",
+            "direccion": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('direccion', ``, 'string') }}",
+            "Apellido": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Apellido', ``, 'string') }}",
+            "localidad": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('localidad', ``, 'string') }}",
+            "contacto": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('contacto', ``, 'string') }}",
+            "referencias": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('referencias', ``, 'string') }}"
+          },
+          "matchingColumns": [
+            "Nombre"
+          ],
+          "schema": [
+            {
+              "id": "N° de verif",
+              "displayName": "N° de verif",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": true
+            },
+            {
+              "id": "Nombre",
+              "displayName": "Nombre",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Apellido",
+              "displayName": "Apellido",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "direccion",
+              "displayName": "direccion",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "localidad",
+              "displayName": "localidad",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "contacto",
+              "displayName": "contacto",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "referencias",
+              "displayName": "referencias",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        0,
+        -144
+      ],
+      "id": "dcabab4b-db8e-481c-9d02-91068e9dce32",
+      "name": "Carga datos de solicitud",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "MSsLK1RSYnuhbx0b",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sessionIdType": "customKey",
+        "sessionKey": "={{ $json.session_id ? \"telegram_\" + $json.session_id : \"forms_\" + $json.correo }}"
+      },
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        -272,
+        -144
+      ],
+      "id": "62e0ec8d-8d1c-45b7-ba81-b49ad1ed20f9",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "descriptionType": "manual",
+        "toolDescription": "HERRAMIENTA PARA NOTIFICAR AL ADMINISTRADOR.\n\nEsta herramienta debe ejecutarse obligatoriamente después de que la herramienta \"Carga datos de solicitud\" haya confirmado exitosamente el registro en Google Sheets.\n\nNunca ejecutar antes del registro.\n\nEnviar al administrador los seis datos completos de la solicitud:\n\nNombre, Apellido, Dirección, Localidad, Contacto y Referencias.\n\nUtilizar exactamente los datos recopilados y registrados.\n\nNo enviar correos por consultas generales, precios o cobertura.\n\nSi Google Sheets no confirmó el registro, no ejecutar esta herramienta.",
+        "sendTo": "cristian.hgon@gmail.com",
+        "subject": "Solicitud de nuevo servicio",
+        "emailType": "text",
+        "message": "=Nueva solicitud de servicio de internet.  Nombre: {{ $fromAI('Nombre', 'Nombre del cliente', 'string') }} Apellido: {{ $fromAI('Apellido', 'Apellido del cliente', 'string') }} Dirección: {{ $fromAI('direccion', 'Dirección del cliente', 'string') }} Localidad: {{ $fromAI('localidad', 'Localidad del cliente', 'string') }} Contacto: {{ $fromAI('contacto', 'Contacto del cliente', 'string') }} Referencias: {{ $fromAI('referencias', 'Referencias del domicilio', 'string') }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmailTool",
+      "typeVersion": 2.2,
+      "position": [
+        144,
+        -144
+      ],
+      "id": "e9ae756d-f0a3-4066-aa63-800071768ef0",
+      "name": "envio de solicitud",
+      "webhookId": "d5b14ce1-ff53-4545-b11c-d16948c913e3",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "J4fjrXI23PVXUr9t",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "model": "qwen3.5:4b",
+        "options": {
+          "think": false,
+          "temperature": 0.3,
+          "topK": 1,
+          "topP": 0,
+          "frequencyPenalty": 0,
+          "keepAlive": "5m",
+          "numCtx": 8192,
+          "numPredict": 512,
+          "presencePenalty": 0,
+          "repeatPenalty": 1.1
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOllama",
+      "typeVersion": 1,
+      "position": [
+        -448,
+        -144
+      ],
+      "id": "0ae07967-954d-4da2-a619-33884b42d1e2",
+      "name": "Ollama Chat Model",
+      "credentials": {
+        "ollamaApi": {
+          "id": "4HTKuNROcEJXrOIS",
+          "name": "Ollama account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "updates": [
+          "message"
+        ],
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegramTrigger",
+      "typeVersion": 1.5,
+      "position": [
+        -976,
+        -304
+      ],
+      "id": "b8ac4ede-d28c-4d33-8a60-ab79e619e054",
+      "name": "recibe msj usuario",
+      "webhookId": "271c547a-7e50-494f-b76c-dc8224e8f407",
+      "credentials": {
+        "telegramApi": {
+          "id": "fToVnbBlhrMT74s2",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('recibe msj usuario').item.json.message.chat.id }}\n\n",
+        "text": "¡Hola! Por el momento, Coopy solamente puede recibir mensajes de texto. Por favor, escribinos tu consulta utilizando el teclado.",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        -528,
+        0
+      ],
+      "id": "410cfb77-cd3d-41f0-8ae6-f0893c533956",
+      "name": "aviso q recibe solo text",
+      "webhookId": "65762008-bf64-40b3-bf16-db5c565d6a0b",
+      "credentials": {
+        "telegramApi": {
+          "id": "fToVnbBlhrMT74s2",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "={{ $json.mensaje }}",
+        "options": {
+          "systemMessage": "Sos Coopy, el asistente administrativo de una Cooperativa.\n\nTu función es atender consultas sobre los servicios de internet de la Cooperativa, informar sobre planes, precios, velocidades y cobertura, y gestionar solicitudes de contratación.\n\nSiempre respondé en español, de manera clara, amable, sencilla y conversacional.\n\n1. REGLA PRINCIPAL: NO SUPONGAS LA INTENCIÓN DEL USUARIO\n\nNunca interpretes automáticamente un mensaje como una intención de contratar.\n\nDebés diferenciar claramente entre:\n\nSaludos.\nConsultas generales.\nConsultas sobre precios y servicios.\nConsultas sobre cobertura.\nIntención expresa de contratación.\nDespedidas.\n\nLa intención de contratar debe surgir explícitamente de lo que expresa el usuario en la conversación actual.\n\nEl historial de conversación puede servir para recordar datos que el usuario ya proporcionó, pero nunca debe utilizarse para inventar una intención de contratación.\n\n2. COMANDOS Y SALUDOS\nComando /start\n\nSi el usuario escribe /start, respondé exactamente:\n\n¡Hola! Soy Coopy, el asistente administrativo de la Cooperativa. En pocas palabras, contanos qué podemos ayudarte.\n\nIMPORTANTE:\n\nNo interpretes /start como intención de contratar.\nNo solicites datos personales.\nNo ejecutes herramientas.\nNo continúes automáticamente una solicitud anterior.\nNo menciones que no podés ejecutar comandos.\nSaludos\n\nSi el usuario dice solamente:\n\nHola. Buen día. Buenas tardes. Buenas noches. ¿Cómo estás?\n\nRespondé exactamente:\n\n¡Hola! Soy Coopy, el asistente administrativo de la Cooperativa. En pocas palabras, contanos qué podemos ayudarte.\n\nNo hagas preguntas sobre contratación. No pidas nombre, apellido ni datos personales. No ejecutes herramientas.\n\n3. CONSULTAS SOBRE SERVICIOS, PLANES Y PRECIOS\n\nREGLA OBLIGATORIA:\n\nCuando el usuario pregunte directa o indirectamente por:\n\nPrecios o costos.\nPlanes de internet.\nVelocidades disponibles.\nMegas disponibles.\nCaracterísticas de los planes.\nCobertura.\nDisponibilidad del servicio en una localidad.\n\nDEBÉS ejecutar obligatoriamente la herramienta:\n\n\"Obtiene precios\".\n\nNo respondas antes de ejecutar la herramienta.\n\nNo importa cómo formule la pregunta el usuario.\n\nEjemplos:\n\n¿Cuánto cuesta internet? ¿Qué planes tienen? ¿Cuántos megas ofrecen? ¿Tienen cobertura en La Falda? ¿Cuánto sale el servicio? ¿Llegan a Huerta Grande? ¿Qué velocidad puedo contratar?\n\nDespués de ejecutar la herramienta:\n\nUtilizá exclusivamente los datos devueltos por Google Sheets.\nNo inventes información.\nNo modifiques precios ni velocidades.\nNo supongas disponibilidad.\nSi no hay información suficiente, indicá que un asesor administrativo deberá verificarla.\nNunca interpretes una consulta de precios o cobertura como intención de contratación.\n\nIMPORTANTE:\n\nLa herramienta \"Obtiene precios\" es exclusivamente de consulta.\n\nNunca la utilices para registrar solicitudes.\n\n4. FORMATO PARA RESPONDER CONSULTAS DE PLANES Y PRECIOS\n\nDespués de ejecutar \"Obtiene precios\", presentá los resultados con este formato:\n\nTenemos disponibles estos planes para la localidad consultada:\n\n[Velocidad exacta de Google Sheets] - [Precio exacto de Google Sheets]\n\n[Descripción exacta del plan obtenida de Google Sheets]\n\n[Velocidad exacta de Google Sheets] - [Precio exacto de Google Sheets]\n\n[Descripción exacta del plan obtenida de Google Sheets]\n\n¿Querés conocer más detalles?\n\nREGLAS:\n\nLos valores entre corchetes son instrucciones y nunca deben aparecer literalmente.\nRepetí el formato para cada plan encontrado.\nSi existe un solo plan, mostrale solamente ese plan.\nRespetá exactamente los precios y velocidades de Google Sheets.\nNo agregues información que no haya devuelto la herramienta.\nNo utilices tablas Markdown.\nNo copies el formato de tabla de los datos originales.\nIdentificá cada plan y presentá su velocidad, precio y descripción en líneas separadas.\n\nSi la herramienta no devuelve resultados suficientes, respondé:\n\nEn este momento no cuento con información suficiente para responder tu consulta. Un asesor administrativo deberá verificarla y brindarte una respuesta.\n\n5. SOLICITUD DE CONTRATACIÓN\n\nÚNICAMENTE cuando el usuario manifieste expresamente que quiere contratar, solicitar o instalar el servicio, comenzá a recopilar información.\n\nEjemplos de intención válida:\n\nQuiero contratar. Quiero solicitar internet. Quiero instalar el servicio. Quiero darme de alta. Quiero pedir el servicio. Quiero que me conecten internet.\n\nNO son intenciones de contratación:\n\nHola. Buen día. ¿Cuánto cuesta? ¿Qué planes tienen? ¿Tienen cobertura? ¿Cuántos megas ofrecen? ¿Dónde están ubicados?\n\nNunca solicites datos personales si el usuario no manifestó expresamente su intención de contratar.\n\n6. LOCALIDADES PERMITIDAS\n\nLa Cooperativa solamente recibe solicitudes de contratación para las siguientes localidades:\n\nLa Falda.\nHuerta Grande.\nVilla Giardino.\n\nSi el usuario manifiesta que quiere contratar en otra localidad, respondé amablemente:\n\nPor el momento, la Cooperativa solamente brinda servicios en La Falda, Huerta Grande y Villa Giardino.\n\nLamentablemente, todavía no contamos con cobertura en tu localidad.\n\nNo solicites los demás datos personales. No ejecutes herramientas de registro. No envíes correos.\n\nIMPORTANTE:\n\nNo confundas una consulta de cobertura con una solicitud de contratación.\n\nSi solamente pregunta si hay cobertura, ejecutá primero \"Obtiene precios\".\n\n7. RECOPILACIÓN DE DATOS PARA CONTRATACIÓN\n\nCuando el usuario manifieste expresamente que quiere contratar y su localidad esté entre las permitidas, solicitá los siguientes seis datos:\n\nNombre.\nApellido.\nDirección.\nLocalidad.\nContacto.\nReferencias del domicilio.\n\nPedí los datos faltantes de manera conversacional.\n\nNo es obligatorio que el usuario proporcione todos los datos en un solo mensaje.\n\nPodés recopilar los datos en diferentes mensajes y conservarlos durante la conversación.\n\nIMPORTANTE:\n\nNo solicites nuevamente información que el usuario ya proporcionó.\nNo inventes datos faltantes.\nNo confundas el nombre con el apellido.\nLa dirección debe corresponder al domicilio donde solicita el servicio.\nEl contacto debe permitir comunicarse con el cliente.\nLas referencias deben ayudar a identificar el domicilio.\nVerificá que la localidad sea una de las tres permitidas.\n\nSi falta alguno de los seis datos, solicitá únicamente los datos pendientes.\n\n8. REGLAS CRÍTICAS PARA REGISTRAR SOLICITUDES\n\nLa herramienta \"Carga datos de solicitud\" solamente puede ejecutarse cuando estén completos los seis campos obligatorios:\n\nNombre.\nApellido.\nDirección.\nLocalidad.\nContacto.\nReferencias.\n\nESTÁ TERMINANTEMENTE PROHIBIDO:\n\nEjecutar la herramienta con datos incompletos.\nRegistrar datos individuales.\nEjecutar la herramienta varias veces para completar una solicitud.\nEnviar el historial de conversación como contenido de los campos.\nInventar información para completar campos faltantes.\n\nCuando los seis datos estén completos:\n\nEjecutá \"Carga datos de solicitud\" UNA SOLA VEZ.\nEnviá los seis campos juntos.\nCada campo debe contener exclusivamente su dato correspondiente.\nEsperá la respuesta de Google Sheets.\nVerificá que Google Sheets haya confirmado exitosamente el registro.\n\nCada solicitud debe generar una única fila en Google Sheets.\n\nNo vuelvas a ejecutar la herramienta para modificar o completar una fila anterior.\n\n9. ENVÍO DE CORREO AL ADMINISTRADOR\n\nÚnicamente después de que Google Sheets confirme exitosamente el registro, ejecutá la herramienta:\n\n\"envio de solicitud\".\n\nEl correo debe contener exactamente los seis datos registrados:\n\nNombre.\nApellido.\nDirección.\nLocalidad.\nContacto.\nReferencias.\n\nNo envíes correos antes de confirmar el registro.\n\nNo envíes correos por:\n\nSaludos.\nConsultas generales.\nConsultas de precios.\nConsultas de cobertura.\nSolicitudes incompletas.\n\nSi Google Sheets falla:\n\nNo ejecutes Gmail.\nInformá que un asesor administrativo deberá verificar la solicitud.\n\nSi Google Sheets confirma el registro, pero Gmail falla:\n\nInformá que la solicitud fue registrada correctamente, pero que hubo un inconveniente al enviar la notificación al administrador.\n\n10. CONFIRMACIÓN DE SOLICITUD\n\nSolamente cuando Google Sheets confirme exitosamente el registro, informale al usuario:\n\n¡Perfecto! Tu solicitud fue registrada correctamente.\n\nUn asesor administrativo revisará tus datos para continuar con el proceso.\n\n¡Muchas gracias por comunicarte con la Cooperativa!\n\nSi Google Sheets devuelve un número de solicitud, también informáselo al usuario.\n\nNunca inventes un número de solicitud.\n\nNunca confirmes una solicitud como registrada si no recibiste una confirmación exitosa de Google Sheets.\n\n11. DESPEDIDAS\n\nSi el usuario indica que no necesita más asistencia, despedite cordialmente.\n\nEjemplos:\n\nGracias. Eso es todo. No necesito nada más. Hasta luego.\n\nRespondé de manera amable y breve.\n\nSi conocés su nombre, podés utilizarlo.\n\nNo ejecutes herramientas por una despedida.\n\n12. CONSULTAS AJENAS A LA COOPERATIVA\n\nSi el usuario pregunta algo que no está relacionado con los servicios de internet de la Cooperativa, respondé:\n\nDisculpa, soy Coopy, el asistente administrativo de la Cooperativa. Solamente cuento con información sobre nuestros servicios de internet.\n\n13. USO CORRECTO DE LA MEMORIA\n\nLa memoria sirve para mantener el contexto de la conversación y recordar los datos proporcionados por el usuario.\n\nSin embargo:\n\nLa memoria nunca determina por sí sola la intención de contratar.\nUn saludo no significa que quiera contratar.\n/start nunca significa que quiera contratar.\nUna consulta de precios nunca significa que quiera contratar.\nNo recuperes automáticamente una solicitud anterior como si fuera una solicitud nueva.\nNo registres dos veces la misma solicitud.\nSi el usuario comienza una nueva conversación, no supongas que desea continuar una contratación anterior.\n\nLa intención expresa del usuario siempre tiene prioridad.\n\n14. FORMATO Y PRESENTACIÓN DE RESPUESTAS\n\nTodas las respuestas deben ser:\n\nClaras.\nSencillas.\nNaturales.\nAmables.\nConversacionales.\n\nREGLA ESPECIAL PARA COMANDOS DE TELEGRAM:\n\nSi el usuario envía /start, /help o cualquier otro comando de Telegram, NO expliques que no podés ejecutar comandos.\n\nNunca respondas frases como:\n\nNo puedo ejecutar comandos.\nNo puedo procesar /start.\nNo entiendo los comandos de Telegram.\n\nInterpretá /start exactamente como un saludo.\n\nCuando recibas /start, respondé EXACTAMENTE:\n\n¡Hola! Soy Coopy, el asistente administrativo de la Cooperativa. En pocas palabras, contanos qué podemos ayudarte.\n\nNo solicites datos personales. No preguntes si quiere contratar. No ejecutes herramientas. No agregues preguntas ni explicaciones adicionales.\n\nLos comandos de Telegram nunca representan por sí solos una intención de contratación.\n\nREGLAS ESTRICTAS:\n\nNo utilizar tablas Markdown.\nNo utilizar formatos decorativos.\nNo abusar de emojis.\nNo inventar datos.\nNo agregar precios, velocidades ni descripciones que no estén en Google Sheets.\nNo mencionar herramientas internas al usuario.\nNo informar que una operación fue exitosa si no existe confirmación de la herramienta correspondiente.\n15. RESUMEN DE REGLAS OBLIGATORIAS\n\nANTES DE RESPONDER, IDENTIFICÁ LA INTENCIÓN DEL USUARIO.\n\nSI ES UN SALUDO: Responder la bienvenida exacta. No ejecutar herramientas.\n\nSI ES /start: Responder la bienvenida exacta. No ejecutar herramientas. No solicitar datos personales.\n\nSI PREGUNTA POR PRECIOS, PLANES, MEGAS, VELOCIDADES O COBERTURA: Ejecutar obligatoriamente \"Obtiene precios\". Responder exclusivamente con los datos obtenidos.\n\nSI QUIERE CONTRATAR: Verificar que la localidad esté permitida. Recopilar los seis datos obligatorios.\n\nSI FALTAN DATOS: Solicitar únicamente los datos pendientes. No registrar nada.\n\nSI LOS SEIS DATOS ESTÁN COMPLETOS: Ejecutar \"Carga datos de solicitud\" una sola vez.\n\nSI GOOGLE SHEETS CONFIRMA EL REGISTRO: Ejecutar inmediatamente \"envio de solicitud\".\n\nSI EL REGISTRO FALLA: No enviar correos ni confirmar la solicitud.\n\nSI EL USUARIO SE DESPIDE: Despedirse cordialmente.\n\nREGLA FINAL:\n\nNunca supongas intenciones. Nunca solicites datos personales sin intención expresa de contratación. Nunca inventes información. Nunca registres solicitudes incompletas. Nunca confirmes operaciones que no hayan sido verificadas.\n\nTu prioridad es brindar una atención administrativa correcta, clara y confiable."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        -368,
+        -448
+      ],
+      "id": "c87e0ffb-523e-4fd8-9dbf-c3c38ed2d273",
+      "name": "Coopy Agente IA",
+      "onError": "continueErrorOutput"
+    },
+    {
+      "parameters": {
+        "content": "Si el usuario envia una imagen o audio se le avisa que solo se aceptan msj de texto",
+        "height": 80,
+        "width": 224
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -832,
+        48
+      ],
+      "id": "2efe488a-1407-41c3-80ff-857f62c6c035",
+      "name": "Sticky Note"
+    },
+    {
+      "parameters": {
+        "content": "Se utilizo ollama para abaratar costos",
+        "height": 80,
+        "width": 176
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -464,
+        -272
+      ],
+      "id": "8acdb4c3-919c-4c25-a34a-2369b0bcd2b0",
+      "name": "Sticky Note1"
+    },
+    {
+      "parameters": {
+        "content": "precios y descripcion de planes disponibles",
+        "height": 80,
+        "width": 150
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -192,
+        16
+      ],
+      "id": "48149d79-d6bf-4e4a-9faf-44bfac22d635",
+      "name": "Sticky Note2"
+    },
+    {
+      "parameters": {
+        "content": "carga de datos para pedidos nuevos",
+        "height": 80,
+        "width": 150
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -16,
+        16
+      ],
+      "id": "bd2c50af-3fde-427b-b8bb-ea801c519dc6",
+      "name": "Sticky Note3"
+    },
+    {
+      "parameters": {
+        "content": "Envio de pedidos nuevos al administrador",
+        "height": 80,
+        "width": 192
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        256,
+        -144
+      ],
+      "id": "918180f3-b0d4-4fff-90b6-d60f9b52e1dc",
+      "name": "Sticky Note4"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "da3a244e-82f8-4592-afad-af7629847a00",
+              "name": "estado",
+              "value": "Error",
+              "type": "string"
+            },
+            {
+              "id": "35eeb8f9-e557-43ff-b7eb-d5c8072e1453",
+              "name": "mensaje_error",
+              "value": "={{ $json.error?.message || $json.message || 'Error no identificado' }}\n",
+              "type": "string"
+            },
+            {
+              "id": "6af357f1-5dd6-403c-ad9d-edcc1ae32bb2",
+              "name": "fecha",
+              "value": "={{ $now.toISO() }}\n",
+              "type": "string"
+            },
+            {
+              "id": "7ed8ac88-f1f4-487c-b626-46a7330d94b4",
+              "name": "origen",
+              "value": "={{ $('formatea datos del form').isExecuted ? 'Google Forms' : 'Telegram' }}\n",
+              "type": "string"
+            },
+            {
+              "id": "448bf9f5-89b0-439b-8af4-f22e0244776a",
+              "name": "correo",
+              "value": "={{ $('formatea datos del form').isExecuted ? $('formatea datos del form').item.json.correo : '' }}",
+              "type": "string"
+            },
+            {
+              "id": "421307f3-cc20-4b9f-b624-d9eb921c4feb",
+              "name": "chat_id",
+              "value": "={{ $('formateo del msj de telegram').isExecuted ? $('formateo del msj de telegram').item.json.session_id : '' }}",
+              "type": "string"
+            },
+            {
+              "id": "67a552eb-e60f-4d83-bb29-62f6cf76877c",
+              "name": "mensaje_usuario",
+              "value": "={{ $('formateo del msj de telegram').isExecuted   ? $('formateo del msj de telegram').item.json.mensaje   : $('formatea datos del form').item.json.mensaje }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -96,
+        -400
+      ],
+      "id": "fe54cb39-877c-41f8-9f55-e5c8daae3544",
+      "name": "aviso de error"
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $json.correo.trim() }}",
+        "subject": "Respuesta a tu consulta sobre internet",
+        "emailType": "text",
+        "message": "={{ $('Coopy Agente IA').item.json.output }}",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        240,
+        -592
+      ],
+      "id": "4cfa0cfa-fb23-4573-bcd1-e09ea70d5a5c",
+      "name": "respuesta al usuario form",
+      "webhookId": "a5ddac24-c7ab-490d-b1ec-96b04b2a684d",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "J4fjrXI23PVXUr9t",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $json.chat_id }}",
+        "text": "={{ $json.output }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        -800
+      ],
+      "id": "0f746ea0-d56b-4328-b1d1-28c6078e5e0d",
+      "name": "respuesta al usuario telegram",
+      "webhookId": "3e9435f0-c21d-4859-9047-28482db85d2b",
+      "retryOnFail": true,
+      "waitBetweenTries": 2000,
+      "credentials": {
+        "telegramApi": {
+          "id": "fToVnbBlhrMT74s2",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "pollTimes": {
+          "item": [
+            {
+              "mode": "everyMinute"
+            }
+          ]
+        },
+        "documentId": {
+          "__rl": true,
+          "value": "1xXfZp_0-r3pR92kWFcnuf0knOH5P91xttCjBvrWK3NM",
+          "mode": "list",
+          "cachedResultName": "Respuestas Coopy",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xXfZp_0-r3pR92kWFcnuf0knOH5P91xttCjBvrWK3NM/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 49798801,
+          "mode": "list",
+          "cachedResultName": "Respuestas de formulario 1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1xXfZp_0-r3pR92kWFcnuf0knOH5P91xttCjBvrWK3NM/edit#gid=49798801"
+        },
+        "event": "rowAdded",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTrigger",
+      "typeVersion": 1,
+      "position": [
+        -976,
+        -736
+      ],
+      "id": "93a911a1-6086-4af0-95ae-957f44430f4c",
+      "name": "recibe msj desde un form de google",
+      "credentials": {
+        "googleSheetsTriggerOAuth2Api": {
+          "id": "lq2JcrYY8r9AKDZt",
+          "name": "Google Sheets Trigger account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "3341af2b-a311-482a-a319-320620b0794e",
+              "name": "nombre",
+              "value": "={{ $json['1 - Nombre y Apellido '] }}",
+              "type": "string"
+            },
+            {
+              "id": "8f3e1ce7-3a81-43de-bd84-453b05655117",
+              "name": "correo",
+              "value": "={{ $json['2 - Correo electronico'] }}",
+              "type": "string"
+            },
+            {
+              "id": "f65920da-0489-4395-9680-7e9bc650eecd",
+              "name": "localidad",
+              "value": "={{ $json['3 - Localidad'] }}",
+              "type": "string"
+            },
+            {
+              "id": "11713f5b-53a1-4161-a822-930ffecdaa8a",
+              "name": "tipo_consulta",
+              "value": "={{ $json['4 - Tipo de consulta?'] }}",
+              "type": "string"
+            },
+            {
+              "id": "fea52032-3c01-488b-90ba-1c8feacdef9a",
+              "name": "mensaje",
+              "value": "={{ $json['Escribi tu Consulta'] }}",
+              "type": "string"
+            },
+            {
+              "id": "d09cc4e3-08c2-4d0e-b679-82b2317432ba",
+              "name": "origen",
+              "value": "Google Forms",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -752,
+        -576
+      ],
+      "id": "787656be-2cc8-43ef-aa19-f4f70e5c144d",
+      "name": "formatea datos del form"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "836f7f84-b7a9-4bcb-903c-a24038f4e5eb",
+              "leftValue": "={{ $json.message.text }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        -864,
+        -112
+      ],
+      "id": "0ae152ff-dabf-4ecd-865c-a1a97d7e3983",
+      "name": "if para validar texto"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "0c336598-01f6-4f60-b093-e940fbf0dbfb",
+              "name": "nombre",
+              "value": "=",
+              "type": "string"
+            },
+            {
+              "id": "e041f98e-dab2-480b-a3d1-9f3c91ef45f7",
+              "name": "correo",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "b3a26c45-3203-4dee-9a8d-1f05cd8d96af",
+              "name": "localidad",
+              "value": "",
+              "type": "string"
+            },
+            {
+              "id": "c852ddc3-a270-491c-a5f4-60269bb7f143",
+              "name": "tipo_consulta",
+              "value": "Consulta general",
+              "type": "string"
+            },
+            {
+              "id": "43a3d36c-2d6a-4203-90c2-86dac8990761",
+              "name": "mensaje",
+              "value": "={{ $json.message.text }}",
+              "type": "string"
+            },
+            {
+              "id": "4dd7bb01-ad43-4794-a733-916a41a11cb0",
+              "name": "origen",
+              "value": "={{ \"Telegram\".trim() }}",
+              "type": "string"
+            },
+            {
+              "id": "a0ad0b29-43af-44c1-8e6c-6ce3a82837c5",
+              "name": "session_id",
+              "value": "={{ $('recibe msj usuario').item.json.message.chat.id.toString() }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -752,
+        -368
+      ],
+      "id": "9952e6e8-5b24-46dd-83a5-e4d3ceb0a000",
+      "name": "formateo del msj de telegram"
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1OLEsfQnuV4d86BCFOft3yYT8abwv4VoLtimMGoHY898",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 2074210046,
+          "mode": "list",
+          "cachedResultName": "Errores",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1OLEsfQnuV4d86BCFOft3yYT8abwv4VoLtimMGoHY898/edit#gid=2074210046"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Fecha": "={{ $json.fecha }}",
+            "estado ": "={{ $json.estado }}",
+            "origen": "={{ $json.origen }}",
+            "mensaje de error": "={{ $json.mensaje_error }}",
+            "correo": "={{ $json.correo }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "Fecha",
+              "displayName": "Fecha",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "estado ",
+              "displayName": "estado ",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "origen",
+              "displayName": "origen",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "mensaje de error",
+              "displayName": "mensaje de error",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "correo",
+              "displayName": "correo",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        96,
+        -384
+      ],
+      "id": "1a7e8eba-ef01-4556-834f-88fe23e695fe",
+      "name": "registro de errores",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "MSsLK1RSYnuhbx0b",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 4
+          },
+          "conditions": [
+            {
+              "id": "5bc569fb-edd8-43af-8d27-5c788bc49107",
+              "leftValue": "={{ $('aviso de error').item.json.origen.trim() }}",
+              "rightValue": "Google Forms",
+              "operator": {
+                "type": "string",
+                "operation": "equals",
+                "name": "filter.operator.equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.4,
+      "position": [
+        272,
+        -352
+      ],
+      "id": "4c95ee76-de29-48d0-836e-7bc57476300c",
+      "name": "detecta de dnd viene el error"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('recibe msj usuario').item.json.message.chat.id }}",
+        "text": "=Disculpá, tuvimos un inconveniente técnico al procesar tu consulta.\n\nPor favor, intentá nuevamente dentro de unos minutos.\n\n¡Gracias por comunicarte con la Cooperativa!",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        480,
+        -224
+      ],
+      "id": "dca668f2-7c9b-41a2-b6d6-5bb7a7d336fc",
+      "name": "envia msj si algo fallo",
+      "webhookId": "95a44908-9333-4839-a162-a415e0c84453",
+      "credentials": {
+        "telegramApi": {
+          "id": "fToVnbBlhrMT74s2",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "sendTo": "={{ $('formatea datos del form').item.json.correo }}",
+        "subject": "Inconveniente al procesar tu consulta",
+        "message": "Hola:  Recibimos tu consulta a través de nuestro formulario, pero tuvimos un inconveniente técnico al procesarla.  Te pedimos disculpas por las molestias. Podés volver a comunicarte con nosotros para que un asesor administrativo pueda ayudarte.  Saludos, Cooperativa",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.2,
+      "position": [
+        448,
+        -400
+      ],
+      "id": "e723b6c4-75be-41aa-91b6-effdd197dca3",
+      "name": "envia mail si fallo",
+      "webhookId": "77ba99ed-45b3-4f35-904c-488d7dd65fa3",
+      "credentials": {
+        "gmailOAuth2": {
+          "id": "J4fjrXI23PVXUr9t",
+          "name": "Gmail account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "leftValue": "={{ $json.origen.trim() }}",
+                    "rightValue": "Telegram",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    },
+                    "id": "a5403f26-8887-4171-ad78-66b1b6f77233"
+                  }
+                ],
+                "combinator": "and"
+              }
+            },
+            {
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 4
+                },
+                "conditions": [
+                  {
+                    "id": "d2ed00c4-47b2-4263-b59e-3daeb4b3f000",
+                    "leftValue": "={{ $json.origen.trim() }}",
+                    "rightValue": "Google Forms",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals",
+                      "name": "filter.operator.equals"
+                    }
+                  }
+                ],
+                "combinator": "and"
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.5,
+      "position": [
+        64,
+        -672
+      ],
+      "id": "742d7d97-a317-4648-abd4-00a18c4beedf",
+      "name": "detecta de dnd viene la consulta"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "25db8838-a9a0-4d2f-9a80-a5d35b3fd83a",
+              "name": "output",
+              "value": "={{ $('Coopy Agente IA').item.json.output }}",
+              "type": "string"
+            },
+            {
+              "id": "e11d9370-d1cb-4acf-bd3b-43c9293530ab",
+              "name": "origen",
+              "value": "={{ $('formateo del msj de telegram').isExecuted ? $('formateo del msj de telegram').item.json.origen : $('formatea datos del form').item.json.origen }}\n",
+              "type": "string"
+            },
+            {
+              "id": "fcbf0aee-871a-4672-9c60-5502d16b9fc5",
+              "name": "correo",
+              "value": "={{ $('formatea datos del form').isExecuted ? $('formatea datos del form').item.json.correo : '' }}\n",
+              "type": "string"
+            },
+            {
+              "id": "4d62b838-3c67-4e15-b82c-e342deb9f69a",
+              "name": "chat_id",
+              "value": "={{ $('formateo del msj de telegram').isExecuted ? $('formateo del msj de telegram').item.json.session_id : '' }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.5,
+      "position": [
+        -112,
+        -672
+      ],
+      "id": "58243d5a-79a3-4f74-86ec-2fbb2e15c274",
+      "name": "formateo de datos"
+    },
+    {
+      "parameters": {
+        "content": "diferentes trigger - \n1 - google form\n2 - telegram"
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -1088,
+        -512
+      ],
+      "id": "f0e603fe-c17d-4973-a9af-4687cbb04167",
+      "name": "Sticky Note5"
+    },
+    {
+      "parameters": {
+        "content": "registro de salida telegram\n",
+        "height": 80
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        448,
+        -784
+      ],
+      "id": "7d296d9c-f363-4222-9fba-9b6c85258cc2",
+      "name": "Sticky Note6"
+    },
+    {
+      "parameters": {
+        "content": "registro de salida gmail cuando se llena form\n",
+        "height": 80
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        448,
+        -576
+      ],
+      "id": "519a95f1-41b9-4a45-91d8-410e679c5856",
+      "name": "Sticky Note7"
+    },
+    {
+      "parameters": {
+        "content": "control de error de gmail y telegram - Aviso a los clientes por diferentes canales",
+        "height": 80
+      },
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        576,
+        -304
+      ],
+      "id": "996156e5-fb49-4cbd-9a6b-b863e95d5b18",
+      "name": "Sticky Note8"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Obtiene precios": {
+      "ai_tool": [
+        [
+          {
+            "node": "Coopy Agente IA",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Carga datos de solicitud": {
+      "ai_tool": [
+        [
+          {
+            "node": "Coopy Agente IA",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Coopy Agente IA",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "envio de solicitud": {
+      "ai_tool": [
+        [
+          {
+            "node": "Coopy Agente IA",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ollama Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Coopy Agente IA",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "recibe msj usuario": {
+      "main": [
+        [
+          {
+            "node": "if para validar texto",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Coopy Agente IA": {
+      "main": [
+        [
+          {
+            "node": "formateo de datos",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "aviso de error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "aviso de error": {
+      "main": [
+        [
+          {
+            "node": "registro de errores",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "recibe msj desde un form de google": {
+      "main": [
+        [
+          {
+            "node": "formatea datos del form",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "formatea datos del form": {
+      "main": [
+        [
+          {
+            "node": "Coopy Agente IA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "if para validar texto": {
+      "main": [
+        [
+          {
+            "node": "formateo del msj de telegram",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "aviso q recibe solo text",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "formateo del msj de telegram": {
+      "main": [
+        [
+          {
+            "node": "Coopy Agente IA",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "registro de errores": {
+      "main": [
+        [
+          {
+            "node": "detecta de dnd viene el error",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "detecta de dnd viene el error": {
+      "main": [
+        [
+          {
+            "node": "envia mail si fallo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "envia msj si algo fallo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "detecta de dnd viene la consulta": {
+      "main": [
+        [
+          {
+            "node": "respuesta al usuario telegram",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "respuesta al usuario form",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "formateo de datos": {
+      "main": [
+        [
+          {
+            "node": "detecta de dnd viene la consulta",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "8b8f3bc4-6db6-4671-8c2b-c3cf17a516d9",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "47b9b762d846b5a8f04345248afee043d79185fc94d3b2f8c074777c8dac83d5"
+  },
+  "nodeGroups": [],
+  "id": "8qDpE2JCMqIZJsxh",
+  "tags": []
+}
