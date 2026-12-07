@@ -589,3 +589,7 @@ Coopy representa una primera versión funcional de un asistente administrativo q
 **Canales:** Telegram y Google Forms  
 **Notificaciones:** Gmail
 **Fuentes de aprendizaje y apoyo:** Coderhouse como fuente de aprendizaje principal y ChatGPT como herramienta de apoyo para resolver dudas y temas puntuales durante el desarrollo, especialmente aquellos que fueron explicados en los apartados anteriores.
+
+## 15. Disculpas.
+
+**Imagenes adjuntas** Disculpen si no me esforce mucho en las imagenes donde se demuestra el funcionamiento del workflow.
